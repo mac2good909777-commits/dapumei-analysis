@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>大埔美園區｜所有權人出售機率交叉分析</title>
+<style>
+:root{--green:#2B5937;--green2:#4B872F;--gold:#C0A434;--blue:#2B5A8C;--blue-dark:#1E3A5F;
+--ink:#22302a;--muted:#66746c;--line:#e3e8e4;--bg:#f7f9f7;--card:#fff;
+--red:#C0392B;--red-bg:#FDEBE9;--gold-bg:#FDF3E3;--gray-bg:#EEF1EF;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;}
+header{background:linear-gradient(135deg,var(--green) 0%,#1e4229 55%,var(--blue-dark) 100%);color:#fff;padding:34px 20px 26px;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 4px;}
+header .eyebrow{color:var(--gold);font-size:.85rem;letter-spacing:.25em;font-weight:700;}
+header h1{font-size:1.5rem;margin:.35em 0 .25em;font-weight:900;}
+header p{opacity:.88;font-size:.9rem;}
+.chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 14px;font-size:.82rem;color:#fff;text-decoration:none;}
+a.chip:hover{background:rgba(255,255,255,.28);}
+.chip b{color:var(--gold);}
+section{max-width:1100px;margin:26px auto;padding:0 16px;}
+h2{color:var(--green);font-size:1.15rem;border-left:5px solid var(--gold);padding-left:10px;margin-bottom:14px;font-weight:800;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(43,89,55,.06);margin-bottom:14px;}
+.card.hero{border-left:6px solid var(--red);background:#fffdfb;}
+.card.warn{border-left:6px solid var(--gold);}
+.card h3{font-size:1.05rem;font-weight:900;color:var(--blue-dark);margin-bottom:6px;}
+.card p{font-size:.9rem;margin-bottom:8px;}
+.card p:last-child{margin-bottom:0;}
+.score-badge{display:inline-block;font-weight:900;border-radius:8px;padding:1px 10px;font-size:.95rem;margin-left:6px;}
+.sA{background:var(--red-bg);color:var(--red);}
+.sB{background:var(--gold-bg);color:#9a6b00;}
+.sC{background:var(--gray-bg);color:var(--muted);}
+.tblbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto;box-shadow:0 2px 10px rgba(43,89,55,.06);}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:.87rem;}
+th{background:var(--green);color:#fff;padding:9px 10px;text-align:left;white-space:nowrap;position:sticky;top:0;}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+td.nw{white-space:nowrap;}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.own{font-weight:700;color:var(--green);white-space:nowrap;}
+tr.hl{background:var(--red-bg);}
+tr.hl2{background:var(--gold-bg);}
+.bar{height:8px;border-radius:4px;background:var(--gray-bg);min-width:90px;position:relative;overflow:hidden;}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,var(--green2),var(--gold));}
+.bar.hot i{background:linear-gradient(90deg,var(--gold),var(--red));}
+.sig{font-size:.83rem;color:#3c4a42;}
+.src a{color:var(--blue);text-decoration:none;font-size:.8rem;white-space:nowrap;}
+.src a:hover{text-decoration:underline;}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px;}
+.link3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.link3 a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(43,89,55,.06);transition:.15s;}
+.link3 a:hover{border-color:var(--green2);transform:translateY(-2px);}
+.link3 a.this{border-color:var(--gold);background:#fffdf6;cursor:default;}
+.link3 .t{font-weight:900;color:var(--green);font-size:.98rem;}
+.link3 a:nth-child(2) .t{color:var(--blue);}
+.link3 .d{font-size:.8rem;color:var(--muted);margin-top:4px;}
+.link3 .u{font-size:.75rem;color:var(--gold);margin-top:6px;letter-spacing:.02em;}
+ol.act{padding-left:1.4em;font-size:.9rem;}
+ol.act li{margin-bottom:8px;}
+footer{background:#243b2d;color:#cfe0d4;text-align:center;font-size:.8rem;padding:22px 14px;margin-top:40px;line-height:1.9;}
+@media(max-width:640px){header h1{font-size:1.15rem;}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">DAPUMEI CROSS ANALYSIS</div>
+  <h1>大埔美園區｜所有權人出售機率交叉分析</h1>
+  <p>把 <b>廠房調查（dapumei-survey）</b> 的 17 筆所有權人，用 <b>需求軌跡監控（demand-trace）</b> 的邏輯（重訊＞新聞＞＞實登、A/B/C 分級）逐一研究一輪的結果。</p>
+  <div class="chips">
+    <span class="chip">分析日期 <b>2026-08-20</b></span>
+    <span class="chip">17 家所有權人全數研究</span>
+    <span class="chip">A級 1 家・B級 1 家・C級 13 家（15 個所有權人）</span>
+  </div>
+</div></header>
+
+<section>
+  <h2>三份資料互相連結</h2>
+  <div class="link3">
+    <a href="https://mac2good909777-commits.github.io/dapumei-survey/" target="_blank">
+      <div class="t">① 廠房調查｜dapumei-survey</div>
+      <div class="d">屋齡 10 年內＋5,000 坪以上的 17 筆門牌、所有權人、建物登記與地圖（供給端）</div>
+      <div class="u">mac2good909777-commits.github.io/dapumei-survey</div>
+    </a>
+    <a href="https://mac2good909777-commits.github.io/demand-trace/" target="_blank">
+      <div class="t">② 需求軌跡監控｜demand-trace</div>
+      <div class="d">中部公司重訊／新聞／實登訊號的每日追蹤與 A/B/C 分級 pipeline（訊號端）</div>
+      <div class="u">mac2good909777-commits.github.io/demand-trace</div>
+    </a>
+    <a class="this">
+      <div class="t" style="color:var(--gold)">③ 本頁｜出售機率交叉分析</div>
+      <div class="d">①的所有權人 × ②的研究邏輯 → 誰最可能賣（結論端）</div>
+      <div class="u">mac2good909777-commits.github.io/dapumei-analysis</div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>結論：出售機率最高＝和大工業（1536）<span class="score-badge sA">92・A級</span></h2>
+  <div class="card hero">
+    <h3>大埔美園區三路29號（8,881 坪・5樓・屋齡 5.4 年）＝和大「嘉義三廠」</h3>
+    <p>兩份資料唯一的重訊層級交集：<b>2026-08-06 董事會決議處分「大里三廠及嘉義三廠」</b>，授權董事長全權處理（MOPS 原文已查證）。本次再向和大官網「全球據點」核對：<b>嘉義三廠＝大埔美園區三路29號（91地號）</b>，與調查清單門牌完全一致；嘉義一、二廠在五路16、18號，五廠在七路7號，都不在本次處分範圍。</p>
+    <p>動機鏈完整：和大以約 8.6 億台幣購入美國水牛城 132 英畝廠區建汽車零組件園區（最快 2027 投產），產能重心外移；近四季營收年減 14.5%，台灣產能利用率下滑。</p>
+    <p><b>時機：決議至 8/19 尚無成交公告＝正在找買方的黃金空窗期。</b>建議直接接觸和大總管理處／發言人層級洽詢三路29號，同步監控 MOPS 後續「處分資產成交」公告。</p>
+  </div>
+  <div class="card warn">
+    <h3>第二發現：本案標的「思科技」（三路52號）登記異常<span class="score-badge sB">50・B級</span></h3>
+    <p>經濟部商工登記 API 查核：全台 188 家名稱含「思科技」的公司中，<b>沒有任何一家名稱恰為「思科技股份有限公司」，也沒有任何一家登記在大林鎮</b>；且該公司無官網、無新聞、無徵才、無工廠登記足跡。可能是 foundi 免費層顯示名稱被截斷（前面還有字）、公司已解散或更名。</p>
+    <p><b>下一步：調第二類謄本取得所有權人全名與統編</b>，回商工登記查公司現況，並現勘三路52號確認營運或閒置。</p>
+  </div>
+</section>
+
+<section>
+  <h2>全名單評分（A≥60 立即接觸・B 40–59 三個月內・C&lt;40 持續觀察）</h2>
+  <div class="tblbox">
+  <table>
+    <thead><tr><th>#</th><th>門牌</th><th>所有權人</th><th class="num">總坪數</th><th class="num">評分</th><th></th><th>級</th><th>關鍵訊號（重訊＞新聞＞＞實登）</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>1</td><td class="nw">三路29號</td><td class="own">和大工業 1536</td><td class="num">8,881</td><td class="num"><b>92</b></td><td><div class="bar hot"><i style="width:92%"></i></div></td><td class="nw"><span class="score-badge sA">A</span></td><td class="sig">8/6 董事會處分決議（大里三廠＋嘉義三廠），嘉義三廠＝本門牌；美國建廠產能外移；尚未成交</td></tr>
+      <tr class="hl2"><td>2</td><td class="nw">三路52號</td><td class="own">思科技（本案）</td><td class="num">5,635</td><td class="num"><b>50</b></td><td><div class="bar hot"><i style="width:50%"></i></div></td><td class="nw"><span class="score-badge sB">B</span></td><td class="sig">商工登記查無此名＋零營運足跡；待第二類謄本查證全名統編＋現勘</td></tr>
+      <tr><td>3</td><td class="nw">三路15號</td><td class="own">佐登妮絲 4190</td><td class="num">5,894</td><td class="num">35</td><td><div class="bar"><i style="width:35%"></i></div></td><td class="nw"><span class="score-badge sC">C高標</span></td><td class="sig">連兩年虧損（2024 EPS -4.87、2025 前三季 -1.8）＋城堡折舊壓力；但建物是 30 億品牌旗艦，較可能走售後回租；盯 2026 年報轉盈與否</td></tr>
+      <tr><td>4</td><td class="nw">五路21號</td><td class="own">亞崴機電 1530</td><td class="num">8,168</td><td class="num">30</td><td><div class="bar"><i style="width:30%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">2025 全年虧損（EPS -2.45），但 2026 Q1 轉正、在手訂單 11 億、工具機業共識反轉年——賣廠誘因消退中</td></tr>
+      <tr><td>5</td><td class="nw">十六路209號</td><td class="own">全穎精密</td><td class="num">6,414</td><td class="num">25</td><td><div class="bar"><i style="width:25%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">無公開訊號；壓縮機／油壓泵浦葉片廠（總部台中烏日），可電訪探 5 樓廠使用率</td></tr>
+      <tr><td>6</td><td class="nw">七路18號</td><td class="own">康妮國際</td><td class="num">5,954</td><td class="num">20</td><td><div class="bar"><i style="width:20%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">即「蓋婭莊園」保養品觀光工廠（康倪集團），營運中；資本額僅 1,000 萬持近 6,000 坪＝槓桿重，是唯一風險點</td></tr>
+      <tr><td>7</td><td class="nw">三路48號</td><td class="own">昌徽企業</td><td class="num">24,846</td><td class="num">20</td><td><div class="bar"><i style="width:20%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">不銹鋼扣件廠（資本額 24 億、員工 75 人、AS/RS 自動倉儲），8 月仍刊 4 職缺營運中；全園區最大部位、人均坪數異常高，值得長期留意</td></tr>
+      <tr><td>8</td><td class="nw">三路56號</td><td class="own">沛鑫包裝</td><td class="num">7,619</td><td class="num">15</td><td><div class="bar"><i style="width:15%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">套標機／收縮膜廠，登記總部即此址，自用中、持續徵才</td></tr>
+      <tr><td>9</td><td class="nw">二路29號</td><td class="own">嘉楠食品</td><td class="num">7,394</td><td class="num">15</td><td><div class="bar"><i style="width:15%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">冷凍食品／貢丸廠，大埔美二廠 2017 設立、營運中、持續徵才</td></tr>
+      <tr><td>10</td><td class="nw">五路28號＋五路14號</td><td class="own">上銀科技 2049</td><td class="num">16,575</td><td class="num">10</td><td><div class="bar"><i style="width:10%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">半導體／機器人擴產循環正熱，2026-04 嘉義廠仍在徵產線主管；大埔美累計申購 45,286 坪，園區最大持有者之一</td></tr>
+      <tr><td>11</td><td class="nw">二路26號＋五路10號</td><td class="own">科定企業 6655</td><td class="num">16,629</td><td class="num">10</td><td><div class="bar"><i style="width:10%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">2017 已把全台各廠整併到大埔美＝唯一產能基地；2026 前 5 月營收年增 26.4%，另投資新莊物流園區</td></tr>
+      <tr><td>12</td><td class="nw">二路56號</td><td class="own">台灣比菲多</td><td class="num">7,137</td><td class="num">10</td><td><div class="bar"><i style="width:10%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">2023 完工的「愛維兒廠辦」企業總部（研發＋生產＋展演），剛投產、品牌多角化中</td></tr>
+      <tr><td>13</td><td class="nw">糖廠7號（園區外）</td><td class="own">全日大林冷鏈</td><td class="num">7,946</td><td class="num">10</td><td><div class="bar"><i style="width:10%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">全日物流子公司；台糖大林糖廠舊址 <b>BOO 案</b>（累計投資 18 億、2022-11 啟用）——土地屬台糖，買斷結構上幾乎不成立，建議自買方名單剔除、改談租倉合作</td></tr>
+      <tr><td>14</td><td class="nw">二路36號</td><td class="own">高鼎精密材料</td><td class="num">8,512</td><td class="num">5</td><td><div class="bar"><i style="width:5%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">PU／TPU 化材廠（世足賽用球原料供應商），新廠屋齡 1.6 年剛投產、徵才載明「大埔美擴建生產基地中」</td></tr>
+      <tr><td>15</td><td class="nw">五路5號</td><td class="own">雷虎科技 8033</td><td class="num">7,057</td><td class="num">5</td><td><div class="bar"><i style="width:5%"></i></div></td><td class="nw"><span class="score-badge sC">C</span></td><td class="sig">2025-11 才以 7.1 億購入本址＋現增 12 億擴無人機基地、2026 Q4 完工——是園區最強<b>買方</b>，反列本案潛在去化對象</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">評分口徑沿用 demand-trace：重訊＞新聞＞＞實登；上市櫃查 MOPS 與財報，未上市查商工登記、徵才動態與產業新聞；查不到的一律標「無公開訊號」，不杜撰。限制：MOPS 動態頁無法逐家全文檢索，「無重訊」判斷靠財經媒體轉載交叉確認。</p>
+</section>
+
+<section>
+  <h2>三條額外行動線</h2>
+  <div class="card">
+    <ol class="act">
+      <li><b>巧新（1563）的賣方反查</b>：巧新 2026 年 1 月以 12.3 億買進大埔美廠房 5,358 坪（園區最近一筆已證實成交），新聞未揭露賣方。拉 2026 年 1–2 月大埔美實登、或調巧新當時重訊原文反查——<b>剛套現 12 億離場的那家公司</b>，若在園區內外還有其他資產，就是現成的 A 級接觸對象。</li>
+      <li><b>雷虎反向利用</b>：雷虎正在大埔美大擴產（美國防部 1,520 架無人機訂單＋台灣軍備局標案在即），本案三路52號若要去化，雷虎是園區內最強潛在買方之一。</li>
+      <li><b>佐登妮絲盯年報</b>：2026 年報若未如承諾轉盈，是唯一可能從「售後回租／資產活化」打開的高質量標的，屆時以資產活化顧問角度接觸財務長層級。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  資料來源：MOPS 公開資訊觀測站重大訊息・公司官網・財經媒體・經濟部商工登記・104/1111 徵才・內政部建物登記（foundi 彙整）<br>
+  三份資料：<a href="https://mac2good909777-commits.github.io/dapumei-survey/" style="color:#e8d99a">廠房調查</a>｜<a href="https://mac2good909777-commits.github.io/demand-trace/" style="color:#e8d99a">需求軌跡監控</a>｜本頁（交叉分析）<br>
+  整理：張現傑（睦聚地產開發）・本頁僅供內部評估參考，非公開行銷文件；各項數據應以政府機關最新資料為準。© 瑞禾開發
+</footer>
+</body>
+</html>
